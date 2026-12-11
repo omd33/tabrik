@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Sardor, tug’ilgan kuning muborak!</title>
+<meta name="claude:search" content="Animatsiyali tug’ilgan kun tabrigi sahifasi. Sardor ismli insonga qisqa video kabi sahnalar, konfetti va tilaklar ko’rsatiladi. Qayta ijro tugmasi bor. Tabrik kartochkasi yoki animatsion tabrik videosiga o’xshaydi.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg1:#ff7eb3;--bg2:#7a5cff;--fg:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#c2185b;--bg2:#2a1b6e}}
+:root[data-theme="dark"]{--bg1:#c2185b;--bg2:#2a1b6e}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;position:relative}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;transform:scale(.85);transition:opacity .8s,transform .8s}
+.scene.on{opacity:1;transform:scale(1)}
+.big{font-size:clamp(2.4rem,10vw,5rem);font-weight:800;margin:0;text-shadow:0 4px 20px rgba(0,0,0,.25)}
+.mid{font-size:clamp(1.3rem,5vw,2.2rem);margin:12px 0 0;max-width:600px;line-height:1.4}
+.emoji{font-size:clamp(4rem,18vw,8rem);animation:b 1.2s infinite alternate ease-in-out}
+@keyframes b{to{transform:translateY(-16px) rotate(6deg)}}
+button{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:12px 28px;border:0;border-radius:30px;font-size:1rem;font-weight:700;background:#fff;color:#7a5cff;cursor:pointer;z-index:5}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="scene" id="s0"><div class="emoji">🎈</div><p class="big">Salom, Sardor!</p></div>
+<div class="scene" id="s1"><div class="emoji">🎂</div><p class="big">Tug’ilgan kuning muborak!</p></div>
+<div class="scene" id="s2"><div class="emoji">🌟</div><p class="mid">Sog’lik, baxt va katta muvaffaqiyatlar tilayman!</p></div>
+<div class="scene" id="s3"><div class="emoji">🎁</div><p class="mid">Yangi yoshingda barcha orzularing ushalsin, ishlaring o’ngidan kelsin!</p></div>
+<div class="scene" id="s4"><div class="emoji">🎉</div><p class="big">Bayraming bilan, Sardor!</p></div>
+<button id="r">▶ Qayta ko’rish</button>
+<script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');let P=[],run=false,timers=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+function burst(n){for(let i=0;i<n;i++)P.push({x:Math.random()*cv.width,y:-10,vx:(Math.random()-.5)*3,vy:2+Math.random()*4,s:5+Math.random()*7,c:`hsl(${Math.random()*360},90%,60%)`,r:Math.random()*6})}
+function loop(){ctx.clearRect(0,0,cv.width,cv.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.15;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);ctx.restore()});P=P.filter(p=>p.y<cv.height+20);requestAnimationFrame(loop)}loop();
+function show(i){document.querySelectorAll('.scene').forEach((s,k)=>s.classList.toggle('on',k===i))}
+function play(){timers.forEach(clearTimeout);timers=[];P=[];show(-1);
+const T=[[300,0,0],[2800,1,40],[5800,2,0],[8800,3,0],[12000,4,120]];
+T.forEach(([t,i,n])=>timers.push(setTimeout(()=>{show(i);if(n)burst(n)},t)));
+timers.push(setInterval?setTimeout(()=>{},0):0);
+[13500,15000].forEach(t=>timers.push(setTimeout(()=>burst(80),t)))}
+document.getElementById('r').onclick=play;play();
+</script>
+</body>
+</html>
